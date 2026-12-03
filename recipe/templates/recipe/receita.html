@@ -84,6 +84,12 @@
                         Não fez meu estilo <span>{{ receita.deslike }}</span>
                     </button>
                 </form>
+                <form action="{% url 'alternar_favorito' receita.id %}" method="post">
+                    {% csrf_token %}
+                    <button class="button btn-favorite{% if favorita %} is-favorite{% endif %}" type="submit">
+                        {% if favorita %}★ Remover dos favoritos{% else %}☆ Salvar nos favoritos{% endif %}
+                    </button>
+                </form>
             </div>
         </div>
 

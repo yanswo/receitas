@@ -1356,6 +1356,18 @@ h1, h2, h3, h4 {
     background: #e8ddd2;
 }
 
+.btn-favorite {
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1.5px solid rgba(31,92,74,.18);
+}
+
+.btn-favorite:hover,
+.btn-favorite.is-favorite {
+    color: #fff;
+    background: linear-gradient(135deg, var(--green), var(--green-mid));
+}
+
 /* == FORMULARIOS =========================================== */
 .panel {
     max-width: 780px;

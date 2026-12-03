@@ -21,6 +21,8 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('inserirreceita/', views.inserir, name='inserirreceita'),
     path('procurar/', views.procurar, name='procurar'),
+    path('favoritos/', views.favoritos, name='favoritos'),
     path('receita/<int:pk>/', views.recipe, name='detalhesdareceita'),
     path('like/<int:pk>/', views.like_receita, name='like_receita'),
+    path('favorito/<int:pk>/', views.alternar_favorito, name='alternar_favorito'),
 ]

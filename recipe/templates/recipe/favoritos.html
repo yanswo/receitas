@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Favoritos · Mesa & Memória{% endblock %}
+{% block content %}
+<header class="explore-header">
+    <p class="eyebrow">Seu caderno pessoal</p>
+    <h1 class="page-title">Receitas favoritas</h1>
+    <p class="page-intro">Os pratos que você escolheu guardar para preparar depois.</p>
+</header>
+
+{% if receitas %}
+    <div class="receitas-list">
+        {% for receita in receitas %}
+            <article class="receita-card">
+                <a class="receita-card-link" href="{% url 'detalhesdareceita' receita.pk %}">
+                    <div class="receita-card-media">
+                        {% if receita.fotos %}
+                            <img src="{{ receita.fotos.url }}" alt="{{ receita.name }}" loading="lazy">
+                        {% else %}
+                            <span aria-hidden="true" style="display:grid;place-items:center;height:100%;font-size:4.5rem;">🍽️</span>
+                        {% endif %}
+                        <span class="card-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <div class="receita-card-body">
+                        <h3>{{ receita.name }}</h3>
+                        <div class="recipe-meta"><span>♥</span>{% if receita.preparationtime %}{{ receita.preparationtime }} min{% else %}Tempo a definir{% endif %}</div>
+                    </div>
+                </a>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true">☆</div>
+        <h3>Você ainda não tem favoritos</h3>
+        <p>Salve uma receita para encontrá-la rapidamente aqui.</p>
+        <a class="button button-primary" href="{% url 'procurar' %}">Explorar receitas</a>
+    </div>
+{% endif %}
+{% endblock %}

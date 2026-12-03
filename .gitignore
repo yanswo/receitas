@@ -1,0 +1,9 @@
+.venv/
+venv/
+env-run/
+__pycache__/
+*.py[cod]
+.env
+db.sqlite3
+media/
+*.sqlite3-journal
